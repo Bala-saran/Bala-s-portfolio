@@ -1,10 +1,13 @@
 import ParticleBackground from '@/components/ParticleBackground';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
+import ProfileShowcase from '@/components/ProfileShowcase';
+import AboutSection from '@/components/AboutSection';
+import SkillsSection from '@/components/SkillsSection';
 import TechStack from '@/components/TechStack';
-import SelectedWorks from '@/components/SelectedWorks';
-import ContactSection from '@/components/ContactSection';
-import Footer from '@/components/Footer';
+import FeaturedProjects from '@/components/FeaturedProjects';
+import AchievementsSection from '@/components/AchievementsSection';
+import ContactFooter from '@/components/ContactFooter';
 
 const Index = () => {
   return (
@@ -13,11 +16,18 @@ const Index = () => {
       <Navbar />
       <main className="relative z-10">
         <HeroSection />
+        <ProfileShowcase 
+          imageSrc="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+          name="John Doe"
+          title="Creative Developer & Designer"
+        />
+        <AboutSection />
+        <SkillsSection />
         <TechStack />
-        <SelectedWorks />
-        <ContactSection />
+        <FeaturedProjects />
+        <AchievementsSection />
+        <ContactFooter />
       </main>
-      <Footer />
     </div>
   );
 };
