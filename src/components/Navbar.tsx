@@ -1,8 +1,15 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { Menu, X } from 'lucide-react';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,6 +24,10 @@ const Navbar = () => {
     { name: 'Stack', href: '#stack' },
     { name: 'Contact', href: '#contact' },
   ];
+
+  const handleNavClick = () => {
+    setIsOpen(false);
+  };
 
   return (
     <motion.nav
@@ -37,6 +48,7 @@ const Navbar = () => {
           JD.
         </motion.a>
 
+        {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navItems.map((item, index) => (
             <motion.a
@@ -64,12 +76,81 @@ const Navbar = () => {
           </span>
         </motion.a>
 
-        {/* Mobile menu button */}
-        <button className="md:hidden text-foreground">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        {/* Mobile menu */}
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger asChild>
+            <motion.button 
+              className="md:hidden text-foreground p-2 rounded-lg glass"
+              whileTap={{ scale: 0.95 }}
+              aria-label="Open menu"
+            >
+              <Menu className="w-6 h-6" />
+            </motion.button>
+          </SheetTrigger>
+          <SheetContent 
+            side="right" 
+            className="w-full sm:w-80 bg-background/95 backdrop-blur-xl border-l border-border/50 p-0"
+          >
+            <div className="flex flex-col h-full">
+              {/* Header */}
+              <div className="flex items-center justify-between p-6 border-b border-border/50">
+                <span className="font-display text-xl font-bold gradient-text">JD.</span>
+              </div>
+
+              {/* Navigation Links */}
+              <nav className="flex-1 p-6">
+                <ul className="space-y-2">
+                  {navItems.map((item, index) => (
+                    <motion.li
+                      key={item.name}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 * index, duration: 0.3 }}
+                    >
+                      <a
+                        href={item.href}
+                        onClick={handleNavClick}
+                        className="flex items-center gap-4 px-4 py-4 rounded-xl text-lg font-display font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-all duration-300 group"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-primary/50 group-hover:bg-primary group-hover:scale-125 transition-all duration-300" />
+                        {item.name}
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+
+              {/* CTA Button */}
+              <div className="p-6 border-t border-border/50">
+                <motion.a
+                  href="#contact"
+                  onClick={handleNavClick}
+                  className="block w-full py-4 rounded-xl font-display font-medium text-center text-primary-foreground glow-button overflow-hidden relative"
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <div className="absolute inset-0 bg-neon-gradient" />
+                  <span className="relative z-10">Let's Talk</span>
+                </motion.a>
+
+                {/* Social Links */}
+                <div className="flex justify-center gap-4 mt-6">
+                  {['GH', 'LI', 'TW', 'DR'].map((social, index) => (
+                    <motion.a
+                      key={social}
+                      href="#"
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.3 + index * 0.1, duration: 0.3 }}
+                      className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors font-display font-bold text-xs"
+                    >
+                      {social}
+                    </motion.a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </motion.nav>
   );
