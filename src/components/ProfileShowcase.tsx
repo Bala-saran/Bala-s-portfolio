@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { Download } from 'lucide-react';
 
 interface ProfileShowcaseProps {
   imageSrc?: string;
@@ -97,7 +98,7 @@ const ProfileShowcase = ({
             >
               {/* Inner container - Squircle shape */}
               <div 
-                className="relative w-48 h-48 md:w-64 md:h-64 overflow-hidden"
+                className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden"
                 style={{
                   borderRadius: '35px',
                   background: '#0a0a0a',
@@ -148,6 +149,22 @@ const ProfileShowcase = ({
             <h3 className="font-display text-2xl md:text-3xl font-bold mb-2">{name}</h3>
             <p className="text-muted-foreground gradient-text font-medium">{title}</p>
           </motion.div>
+
+          {/* Resume Button */}
+          <motion.a
+            href="/resume.pdf"
+            download="Balasaran_Resume.pdf"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full font-display font-medium text-foreground border border-primary/50 hover:border-primary transition-all hover:shadow-lg hover:shadow-primary/30"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download Resume</span>
+          </motion.a>
         </motion.div>
       </div>
     </section>

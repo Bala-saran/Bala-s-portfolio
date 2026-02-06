@@ -29,9 +29,9 @@ const Index = () => {
       <main className="relative z-10">
         <HeroSection />
         <ProfileShowcase 
-          imageSrc="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
-          name="John Doe"
-          title="Creative Developer & Designer"
+          imageSrc="/Profile.jpeg"
+          name="Balasaran.V"
+          title="MERN Stack Developer & AI Enthusiast"
         />
         <Suspense fallback={<SectionLoader />}>
           <AboutSection />
