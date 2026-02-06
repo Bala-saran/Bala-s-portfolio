@@ -20,12 +20,21 @@ const TechStack = () => {
     <section id="stack" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 mb-16">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40, scale: 0.95 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="text-center"
         >
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            className="inline-block px-4 py-1.5 rounded-full text-xs font-medium bg-secondary text-muted-foreground mb-4"
+          >
+            Technologies
+          </motion.span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
             Tech <span className="gradient-text">Stack</span>
           </h2>
@@ -36,13 +45,25 @@ const TechStack = () => {
       </div>
 
       {/* Marquee container */}
-      <div className="relative">
+      <motion.div 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.3, duration: 0.8 }}
+        className="relative"
+      >
         {/* Gradient overlays */}
         <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
         {/* First row - left to right */}
-        <div className="flex overflow-hidden mb-6">
+        <motion.div 
+          initial={{ x: -50, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex overflow-hidden mb-6"
+        >
           <motion.div
             className="flex gap-6 animate-marquee"
             style={{ minWidth: 'max-content' }}
@@ -51,10 +72,16 @@ const TechStack = () => {
               <TechCard key={`row1-${index}`} tech={tech} />
             ))}
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Second row - right to left */}
-        <div className="flex overflow-hidden">
+        <motion.div 
+          initial={{ x: 50, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex overflow-hidden"
+        >
           <motion.div
             className="flex gap-6 animate-marquee"
             style={{ 
@@ -67,8 +94,8 @@ const TechStack = () => {
               <TechCard key={`row2-${index}`} tech={tech} />
             ))}
           </motion.div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };
