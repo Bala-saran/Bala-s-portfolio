@@ -1,31 +1,60 @@
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { Menu } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
 } from '@/components/ui/sheet';
 
+const NAVBAR_HEIGHT = 80;
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const [activeSection, setActiveSection] = useState('');
 
   const navItems = [
-    { name: 'Work', href: '#work' },
-    { name: 'Stack', href: '#stack' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Work', href: '#work', id: 'work' },
+    { name: 'Stack', href: '#stack', id: 'stack' },
+    { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
-  const handleNavClick = () => {
+  const handleScroll = useCallback(() => {
+    setScrolled(window.scrollY > 50);
+
+    // Find active section
+    const sections = navItems.map(item => document.getElementById(item.id));
+    const scrollPosition = window.scrollY + NAVBAR_HEIGHT + 100;
+
+    for (let i = sections.length - 1; i >= 0; i--) {
+      const section = sections[i];
+      if (section && section.offsetTop <= scrollPosition) {
+        setActiveSection(navItems[i].id);
+        return;
+      }
+    }
+    setActiveSection('');
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Check initial position
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    
+    if (element) {
+      const offsetTop = element.offsetTop - NAVBAR_HEIGHT;
+      window.scrollTo({
+        top: offsetTop,
+        behavior: 'smooth'
+      });
+    }
     setIsOpen(false);
   };
 
@@ -54,19 +83,27 @@ const Navbar = () => {
             <motion.a
               key={item.name}
               href={item.href}
-              className="text-muted-foreground hover:text-foreground transition-colors relative group"
+              onClick={(e) => scrollToSection(e, item.href)}
+              className={`transition-colors relative group ${
+                activeSection === item.id 
+                  ? 'text-foreground' 
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * index, duration: 0.4 }}
             >
               {item.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent group-hover:w-full transition-all duration-300" />
+              <span className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-300 ${
+                activeSection === item.id ? 'w-full' : 'w-0 group-hover:w-full'
+              }`} />
             </motion.a>
           ))}
         </div>
 
         <motion.a
           href="#contact"
+          onClick={(e) => scrollToSection(e, '#contact')}
           className="hidden md:block px-5 py-2.5 text-sm font-medium rounded-full neon-border"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -109,10 +146,18 @@ const Navbar = () => {
                     >
                       <a
                         href={item.href}
-                        onClick={handleNavClick}
-                        className="flex items-center gap-4 px-4 py-4 rounded-xl text-lg font-display font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-all duration-300 group"
+                        onClick={(e) => scrollToSection(e, item.href)}
+                        className={`flex items-center gap-4 px-4 py-4 rounded-xl text-lg font-display font-medium transition-all duration-300 group ${
+                          activeSection === item.id
+                            ? 'text-foreground bg-secondary/50'
+                            : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                        }`}
                       >
-                        <span className="w-2 h-2 rounded-full bg-primary/50 group-hover:bg-primary group-hover:scale-125 transition-all duration-300" />
+                        <span className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                          activeSection === item.id 
+                            ? 'bg-primary scale-125' 
+                            : 'bg-primary/50 group-hover:bg-primary group-hover:scale-125'
+                        }`} />
                         {item.name}
                       </a>
                     </motion.li>
@@ -124,7 +169,7 @@ const Navbar = () => {
               <div className="p-6 border-t border-border/50">
                 <motion.a
                   href="#contact"
-                  onClick={handleNavClick}
+                  onClick={(e) => scrollToSection(e, '#contact')}
                   className="block w-full py-4 rounded-xl font-display font-medium text-center text-primary-foreground glow-button overflow-hidden relative"
                   whileTap={{ scale: 0.98 }}
                 >
