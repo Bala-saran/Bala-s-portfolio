@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, memo, useCallback } from 'react';
 
 interface Particle {
   x: number;
@@ -9,116 +8,144 @@ interface Particle {
   size: number;
 }
 
-const ParticleBackground = () => {
+const ParticleBackground = memo(() => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
   const mouseRef = useRef({ x: 0, y: 0 });
   const animationRef = useRef<number>();
+  const lastFrameTime = useRef<number>(0);
+  const FPS = 30; // Limit to 30fps for performance
+  const frameInterval = 1000 / FPS;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio, 1.5); // Limit DPR
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.scale(dpr, dpr);
     };
 
     const createParticles = () => {
       const particles: Particle[] = [];
-      const particleCount = Math.min(80, Math.floor((window.innerWidth * window.innerHeight) / 15000));
+      // Reduced particle count for better performance
+      const particleCount = Math.min(40, Math.floor((window.innerWidth * window.innerHeight) / 25000));
       
       for (let i = 0; i < particleCount; i++) {
         particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          size: Math.random() * 2 + 1,
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: (Math.random() - 0.5) * 0.2,
+          size: Math.random() * 1.5 + 0.5,
         });
       }
       particlesRef.current = particles;
     };
 
-    const drawParticles = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const drawParticles = (timestamp: number) => {
+      // Throttle to target FPS
+      const elapsed = timestamp - lastFrameTime.current;
+      if (elapsed < frameInterval) {
+        animationRef.current = requestAnimationFrame(drawParticles);
+        return;
+      }
+      lastFrameTime.current = timestamp - (elapsed % frameInterval);
+
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      ctx.clearRect(0, 0, width, height);
       
       const particles = particlesRef.current;
       const mouse = mouseRef.current;
 
-      particles.forEach((particle, i) => {
-        // Update position
+      // Batch draw calls for better performance
+      ctx.fillStyle = 'rgba(0, 200, 255, 0.35)';
+      ctx.beginPath();
+      
+      particles.forEach((particle) => {
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        // Bounce off edges
-        if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
-        if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+        if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+        if (particle.y < 0 || particle.y > height) particle.vy *= -1;
 
-        // Draw particle
-        ctx.beginPath();
+        ctx.moveTo(particle.x + particle.size, particle.y);
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 200, 255, 0.4)';
-        ctx.fill();
+      });
+      ctx.fill();
 
-        // Draw connections
-        particles.slice(i + 1).forEach((other) => {
+      // Draw connections with reduced check distance
+      ctx.strokeStyle = 'rgba(0, 200, 255, 0.12)';
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      
+      for (let i = 0; i < particles.length; i++) {
+        const particle = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const other = particles[j];
           const dx = particle.x - other.x;
           const dy = particle.y - other.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (distance < 150) {
-            ctx.beginPath();
+          if (distSq < 12000) { // 110px squared, reduced from 150
             ctx.moveTo(particle.x, particle.y);
             ctx.lineTo(other.x, other.y);
-            const opacity = (1 - distance / 150) * 0.2;
-            ctx.strokeStyle = `rgba(0, 200, 255, ${opacity})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
           }
-        });
+        }
 
-        // Mouse interaction
-        const dx = particle.x - mouse.x;
-        const dy = particle.y - mouse.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
+        // Mouse interaction with reduced distance
+        const mdx = particle.x - mouse.x;
+        const mdy = particle.y - mouse.y;
+        const mouseDistSq = mdx * mdx + mdy * mdy;
         
-        if (distance < 200) {
-          ctx.beginPath();
+        if (mouseDistSq < 25000) { // 158px squared, reduced from 200
           ctx.moveTo(particle.x, particle.y);
           ctx.lineTo(mouse.x, mouse.y);
-          const opacity = (1 - distance / 200) * 0.3;
-          ctx.strokeStyle = `rgba(168, 85, 247, ${opacity})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
         }
-      });
+      }
+      ctx.stroke();
 
       animationRef.current = requestAnimationFrame(drawParticles);
     };
 
+    // Throttled mouse handler
+    let mouseThrottleTimeout: NodeJS.Timeout | null = null;
     const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current = { x: e.clientX, y: e.clientY };
+      if (mouseThrottleTimeout) return;
+      mouseThrottleTimeout = setTimeout(() => {
+        mouseRef.current = { x: e.clientX, y: e.clientY };
+        mouseThrottleTimeout = null;
+      }, 16);
     };
 
     resizeCanvas();
     createParticles();
-    drawParticles();
+    animationRef.current = requestAnimationFrame(drawParticles);
 
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-      createParticles();
-    });
-    window.addEventListener('mousemove', handleMouseMove);
+    // Debounced resize handler
+    let resizeTimeout: NodeJS.Timeout;
+    const handleResize = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        resizeCanvas();
+        createParticles();
+      }, 150);
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
     return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-      window.removeEventListener('resize', resizeCanvas);
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
@@ -128,21 +155,17 @@ const ParticleBackground = () => {
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-0"
-        style={{ opacity: 0.6 }}
+        style={{ opacity: 0.5, willChange: 'transform' }}
       />
-      {/* Gradient overlay */}
-      <motion.div
-        className="fixed inset-0 pointer-events-none z-0"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-cyan/10 rounded-full blur-[120px] animate-pulse-glow" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-gradient-purple/10 rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
-        <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-gradient-magenta/5 rounded-full blur-[80px] animate-pulse-glow" style={{ animationDelay: '3s' }} />
-      </motion.div>
+      {/* Static gradient overlays - no animation */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-gradient-cyan/8 rounded-full blur-[100px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] bg-gradient-purple/8 rounded-full blur-[80px]" />
+      </div>
     </>
   );
-};
+});
+
+ParticleBackground.displayName = 'ParticleBackground';
 
 export default ParticleBackground;

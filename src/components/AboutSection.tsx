@@ -1,64 +1,52 @@
-import { motion, Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { MapPin, Code, Heart, Briefcase } from 'lucide-react';
+import { memo } from 'react';
 
-const AboutSection = () => {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08 },
+  },
+};
 
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6 }
-    },
-  };
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+};
 
-  const techStack = [
-    { name: 'React', icon: '⚛️' },
-    { name: 'TypeScript', icon: '🔷' },
-    { name: 'Node.js', icon: '🟢' },
-    { name: 'Python', icon: '🐍' },
-    { name: 'Figma', icon: '🎨' },
-    { name: 'AWS', icon: '☁️' },
-  ];
+const techStack = [
+  { name: 'React', icon: '⚛️' },
+  { name: 'TypeScript', icon: '🔷' },
+  { name: 'Node.js', icon: '🟢' },
+  { name: 'Python', icon: '🐍' },
+  { name: 'Figma', icon: '🎨' },
+  { name: 'AWS', icon: '☁️' },
+];
 
-  const hobbies = [
-    { emoji: '🎮', label: 'Gaming' },
-    { emoji: '📚', label: 'Reading' },
-    { emoji: '🎵', label: 'Music' },
-    { emoji: '✈️', label: 'Travel' },
-    { emoji: '☕', label: 'Coffee' },
-    { emoji: '🏃', label: 'Running' },
-  ];
+const hobbies = [
+  { emoji: '🎮', label: 'Gaming' },
+  { emoji: '📚', label: 'Reading' },
+  { emoji: '🎵', label: 'Music' },
+  { emoji: '✈️', label: 'Travel' },
+  { emoji: '☕', label: 'Coffee' },
+  { emoji: '🏃', label: 'Running' },
+];
 
+const AboutSection = memo(() => {
   return (
     <section id="about" className="py-24 relative">
       <div className="container mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-medium bg-secondary text-muted-foreground mb-4"
-          >
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-medium bg-secondary text-muted-foreground mb-4">
             Get to know me
-          </motion.span>
+          </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
             About <span className="gradient-text">Me</span>
           </h2>
@@ -74,11 +62,10 @@ const AboutSection = () => {
           viewport={{ once: true, margin: '-50px' }}
           className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto"
         >
-          {/* Bio - Large box spanning 2 columns */}
+          {/* Bio */}
           <motion.div
             variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            className="md:col-span-2 lg:col-span-2 p-8 rounded-3xl glass-card group cursor-default"
+            className="md:col-span-2 lg:col-span-2 p-8 rounded-3xl glass-card group cursor-default hover:scale-[1.02] transition-transform"
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
@@ -90,23 +77,15 @@ const AboutSection = () => {
               I'm a <span className="gradient-text font-semibold">passionate developer</span> with 
               5+ years of experience crafting <span className="text-primary">digital experiences</span> that 
               blend stunning visuals with <span className="gradient-text font-semibold">seamless functionality</span>. 
-              I believe in writing clean, maintainable code and pushing the boundaries of what's possible on the web.
+              I believe in writing clean, maintainable code.
             </p>
           </motion.div>
 
           {/* Location */}
           <motion.div
             variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            className="p-6 rounded-3xl glass-card relative overflow-hidden group cursor-default"
+            className="p-6 rounded-3xl glass-card relative overflow-hidden group cursor-default hover:scale-[1.02] transition-transform"
           >
-            {/* Stylized map background */}
-            <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
-              <div className="absolute inset-0" style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='0.5' d='M10 30 Q 30 10 50 30 T 90 30 M10 50 Q 30 30 50 50 T 90 50 M10 70 Q 30 50 50 70 T 90 70'/%3E%3C/svg%3E")`,
-                backgroundSize: '100px 100px',
-              }} />
-            </div>
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center">
@@ -122,8 +101,7 @@ const AboutSection = () => {
           {/* Experience */}
           <motion.div
             variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            className="p-6 rounded-3xl glass-card group cursor-default"
+            className="p-6 rounded-3xl glass-card group cursor-default hover:scale-[1.02] transition-transform"
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center">
@@ -138,8 +116,7 @@ const AboutSection = () => {
           {/* Tech Stack */}
           <motion.div
             variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            className="md:col-span-2 p-6 rounded-3xl glass-card group cursor-default"
+            className="md:col-span-2 p-6 rounded-3xl glass-card group cursor-default hover:scale-[1.02] transition-transform"
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
@@ -163,8 +140,7 @@ const AboutSection = () => {
           {/* Hobbies */}
           <motion.div
             variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            className="md:col-span-2 p-6 rounded-3xl glass-card group cursor-default"
+            className="md:col-span-2 p-6 rounded-3xl glass-card group cursor-default hover:scale-[1.02] transition-transform"
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center">
@@ -188,6 +164,8 @@ const AboutSection = () => {
       </div>
     </section>
   );
-};
+});
+
+AboutSection.displayName = 'AboutSection';
 
 export default AboutSection;
