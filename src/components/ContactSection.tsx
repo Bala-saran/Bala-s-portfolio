@@ -11,15 +11,35 @@ const ContactSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    
+    // Validate form data
+    if (!formData.name || !formData.email || !formData.message) {
+      alert('Please fill in all fields');
+      return;
+    }
+
+    // Create WhatsApp message with form details
+    const whatsappMessage = `Name: ${formData.name}%0AEmail: ${formData.email}%0AMessage: ${formData.message}`;
+    
+    // WhatsApp API URL - replace with your WhatsApp number
+    const whatsappURL = `https://wa.me/916381775282?text=${whatsappMessage}`;
+    
+    // Open WhatsApp in new tab
+    window.open(whatsappURL, '_blank');
+    
+    // Reset form
+    setFormData({
+      name: '',
+      email: '',
+      message: '',
+    });
   };
 
   const socialLinks = [
-    { name: 'GitHub', url: '#', icon: 'GH' },
-    { name: 'LinkedIn', url: '#', icon: 'LI' },
-    { name: 'Twitter', url: '#', icon: 'TW' },
-    { name: 'Dribbble', url: '#', icon: 'DR' },
+    { name: 'GitHub', url: 'https://github.com/Bala-saran', icon: 'GH' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/%CA%99%E1%B4%80%CA%9F%E1%B4%80%EA%9C%B1%E1%B4%80%CA%80%E1%B4%80%C9%B4-%E1%B4%A0-380523309', icon: 'LI' },
+    { name: 'Instagram', url: 'https://www.instagram.com/itzz._.bala._.7', icon: 'IG' },
+    { name: 'Twitter', url: 'https://x.com/BalaSaran07', icon: 'TW' },
   ];
 
   return (

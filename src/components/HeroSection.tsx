@@ -22,8 +22,8 @@ const HeroSection = memo(() => {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight"
         >
-          <span className="block text-foreground mb-2">Building</span>
-          <span className="gradient-text">Digital Experiences</span>
+          <span className="block text-foreground mb-2">BALASARAN.V</span>
+          <span className="gradient-text">MERN Stack Developer</span>
         </motion.h1>
 
         <motion.p
@@ -32,8 +32,9 @@ const HeroSection = memo(() => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12"
         >
-          I craft beautiful, performant web applications that push the boundaries 
-          of design and technology. Let's create something extraordinary together.
+          Deepening my expertise in the MERN Stack while exploring the transformative 
+          power of AI & Machine Learning — building smarter, scalable, and data-driven 
+          web solutions one project at a time.
         </motion.p>
 
         <motion.div

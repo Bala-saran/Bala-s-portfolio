@@ -12,7 +12,7 @@ const projects = [
   {
     title: 'E-Commerce Platform',
     description: 'Modern e-commerce solution with seamless checkout, inventory management, and customer analytics.',
-    tags: ['Next.js', 'Stripe', 'PostgreSQL'],
+    tags: ['Next.js', 'Stripe', 'MongoDB'],
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&auto=format&fit=crop',
     link: '#',
   },
@@ -26,7 +26,7 @@ const projects = [
   {
     title: 'Healthcare Portal',
     description: 'Patient management system with telemedicine capabilities and HIPAA-compliant data handling.',
-    tags: ['React', 'AWS', 'GraphQL'],
+    tags: ['React', 'AWS', 'Firebase'],
     image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop',
     link: '#',
   },

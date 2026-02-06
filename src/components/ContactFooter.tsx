@@ -8,7 +8,7 @@ const ContactFooter = () => {
   const [focused, setFocused] = useState<string | null>(null);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText('hello@johndoe.dev');
+    navigator.clipboard.writeText('balasaranmernstack@gmail.com');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -19,10 +19,10 @@ const ContactFooter = () => {
   };
 
   const socialLinks = [
-    { name: 'GitHub', icon: Github, url: '#' },
-    { name: 'LinkedIn', icon: Linkedin, url: '#' },
-    { name: 'Twitter', icon: Twitter, url: '#' },
-    { name: 'Email', icon: Mail, url: 'mailto:hello@johndoe.dev' },
+    { name: 'GitHub', icon: Github, url: 'https://github.com/Bala-saran' },
+    { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/%CA%99%E1%B4%80%CA%9F%E1%B4%80%EA%9C%B1%E1%B4%80%CA%80%E1%B4%80%C9%B4-%E1%B4%A0-380523309' },
+    { name: 'Twitter', icon: Twitter, url: 'https://x.com/BalaSaran07' },
+    { name: 'Email', icon: Mail, url: 'mailto:balasaranmernstack@gmail.com' },
   ];
 
   return (
@@ -83,7 +83,7 @@ const ContactFooter = () => {
               <>
                 <Copy className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
                 <span className="font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                  hello@johndoe.dev
+                  balasaranmernstack@gmail.com
                 </span>
               </>
             )}
@@ -206,7 +206,7 @@ const ContactFooter = () => {
           className="mt-24 pt-8 border-t border-border/30 text-center"
         >
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} John Doe. Crafted with passion and lots of ☕
+            © {new Date().getFullYear()} Balasaran V. Crafted with passion and lots of Creatives 
           </p>
         </motion.div>
       </div>

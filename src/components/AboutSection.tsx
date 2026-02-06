@@ -17,20 +17,20 @@ const itemVariants = {
 
 const techStack = [
   { name: 'React', icon: '⚛️' },
-  { name: 'TypeScript', icon: '🔷' },
   { name: 'Node.js', icon: '🟢' },
-  { name: 'Python', icon: '🐍' },
-  { name: 'Figma', icon: '🎨' },
-  { name: 'AWS', icon: '☁️' },
+  { name: 'MongoDB', icon: '🍃' },
+  { name: 'Firebase', icon: '🔥' },
+  { name: 'TypeScript', icon: '🔷' },
+  { name: 'AI/ML', icon: '🤖' },
 ];
 
 const hobbies = [
-  { emoji: '🎮', label: 'Gaming' },
-  { emoji: '📚', label: 'Reading' },
-  { emoji: '🎵', label: 'Music' },
-  { emoji: '✈️', label: 'Travel' },
+  { emoji: '💻', label: 'Web Dev' },
+  { emoji: '🤖', label: 'AI/ML' },
+  { emoji: '📊', label: 'Data' },
+  { emoji: '🎨', label: 'Design' },
   { emoji: '☕', label: 'Coffee' },
-  { emoji: '🏃', label: 'Running' },
+  { emoji: '📚', label: 'Learning' },
 ];
 
 const AboutSection = memo(() => {
@@ -74,10 +74,11 @@ const AboutSection = memo(() => {
               <span className="text-sm font-medium text-muted-foreground">Bio</span>
             </div>
             <p className="text-lg leading-relaxed">
-              I'm a <span className="gradient-text font-semibold">passionate developer</span> with 
-              5+ years of experience crafting <span className="text-primary">digital experiences</span> that 
-              blend stunning visuals with <span className="gradient-text font-semibold">seamless functionality</span>. 
-              I believe in writing clean, maintainable code.
+              I'm a <span className="gradient-text font-semibold">pre-final year student</span> at 
+              Dhirajlal Gandhi College of Technology, pursuing a degree while building 
+              <span className="text-primary"> MERN Stack projects</span> and exploring 
+              <span className="gradient-text font-semibold"> AI/ML technologies</span>. 
+              Passionate about creating dynamic web solutions with a keen interest in full-stack development.
             </p>
           </motion.div>
 
@@ -93,8 +94,8 @@ const AboutSection = memo(() => {
                 </div>
                 <span className="text-sm font-medium text-muted-foreground">Location</span>
               </div>
-              <p className="text-2xl font-display font-bold">San Francisco</p>
-              <p className="text-muted-foreground">California, USA</p>
+              <p className="text-2xl font-display font-bold">Salem</p>
+              <p className="text-muted-foreground">Tamil Nadu, India</p>
             </div>
           </motion.div>
 
@@ -109,8 +110,8 @@ const AboutSection = memo(() => {
               </div>
               <span className="text-sm font-medium text-muted-foreground">Experience</span>
             </div>
-            <p className="text-4xl font-display font-bold gradient-text">5+</p>
-            <p className="text-muted-foreground">Years of coding</p>
+            <p className="text-4xl font-display font-bold gradient-text">2+</p>
+            <p className="text-muted-foreground">Years developing</p>
           </motion.div>
 
           {/* Tech Stack */}

@@ -8,11 +8,9 @@ const technologies = [
   { name: 'Python', icon: '🐍' },
   { name: 'Next.js', icon: '▲' },
   { name: 'Tailwind', icon: '🎨' },
-  { name: 'PostgreSQL', icon: '🐘' },
-  { name: 'GraphQL', icon: '◈' },
-  { name: 'Docker', icon: '🐳' },
+  { name: 'MongoDB', icon: '🍃' },
+  { name: 'Firebase', icon: '🔥' },
   { name: 'AWS', icon: '☁️' },
-  { name: 'Figma', icon: '🎯' },
   { name: 'Git', icon: '🔀' },
 ];
 

@@ -76,7 +76,7 @@ const Navbar = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          JD.
+          BS.
         </motion.a>
 
         {/* Desktop Navigation */}
@@ -133,7 +133,7 @@ const Navbar = () => {
             <div className="flex flex-col h-full">
               {/* Header */}
               <div className="flex items-center justify-between p-6 border-b border-border/50">
-                <span className="font-display text-xl font-bold gradient-text">JD.</span>
+                <span className="font-display text-xl font-bold gradient-text">BS.</span>
               </div>
 
               {/* Navigation Links */}

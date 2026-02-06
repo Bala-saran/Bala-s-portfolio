@@ -4,15 +4,15 @@ import { useState, memo } from 'react';
 const skillCategories = [
   {
     name: 'Frontend',
-    skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vue.js', 'Three.js'],
+    skills: ['React', 'HTML', 'CSS', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Canva', 'Vibe Coding', 'PWA'],
   },
   {
     name: 'Backend',
-    skills: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'GraphQL', 'Redis', 'Docker'],
+    skills: ['Node.js', 'Express', 'MongoDB', 'Java Basics', 'Python', 'FastAPI', 'Firebase', 'Supabase', 'Render'],
   },
   {
-    name: 'Tools',
-    skills: ['Git', 'Figma', 'VS Code', 'AWS', 'Vercel', 'Linux', 'CI/CD'],
+    name: 'AI & Tools',
+    skills: ['AI/ML', 'Prompt Engineering', 'Tableau', 'Excel', 'Git', 'Streamlit', 'Hugging Face', 'Domains Handling'],
   },
 ];
 

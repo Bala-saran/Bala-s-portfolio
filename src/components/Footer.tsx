@@ -12,14 +12,14 @@ const Footer = () => {
           className="flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="text-center md:text-left">
-            <span className="font-display text-xl font-bold gradient-text">JD.</span>
+            <span className="font-display text-xl font-bold gradient-text">BS.</span>
             <p className="text-muted-foreground text-sm mt-2">
               Crafting digital experiences that inspire.
             </p>
           </div>
 
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>© {new Date().getFullYear()}</span>
+            <span>© {new Date().getFullYear()} Balasaran V</span>
             <span className="w-1 h-1 rounded-full bg-muted-foreground" />
             <span>Made with</span>
             <motion.span
