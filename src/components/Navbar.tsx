@@ -15,8 +15,10 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState('');
 
   const navItems = [
-    { name: 'Work', href: '#work', id: 'work' },
-    { name: 'Stack', href: '#stack', id: 'stack' },
+    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Achievements', href: '#achievements', id: 'achievements' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
