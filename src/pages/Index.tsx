@@ -31,7 +31,7 @@ const Index = () => {
         <ProfileShowcase 
           imageSrc="/Profile.jpeg"
           name="Balasaran.V"
-          title="MERN Stack Developer & AI Enthusiast"
+          title="Aspiring MERN Stack Developer & AI/ML Enthusiast"
         />
         <Suspense fallback={<SectionLoader />}>
           <AboutSection />
