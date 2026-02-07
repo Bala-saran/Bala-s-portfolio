@@ -23,7 +23,7 @@ const HeroSection = memo(() => {
           className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight"
         >
           <span className="block text-foreground mb-2">BALASARAN.V</span>
-          <span className="gradient-text">MERN Stack Developer</span>
+          <span className="gradient-text">Aspiring MERN Stack Developer & AI/ML Enthusiast</span>
         </motion.h1>
 
         <motion.p
