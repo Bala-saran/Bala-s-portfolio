@@ -141,17 +141,28 @@ const Navbar = () => {
           </motion.a>
         </div>
 
-        {/* Mobile menu */}
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild>
-            <motion.button 
-              className="md:hidden text-foreground p-2 rounded-lg glass"
-              whileTap={{ scale: 0.95 }}
-              aria-label="Open menu"
-            >
-              <Menu className="w-6 h-6" />
-            </motion.button>
-          </SheetTrigger>
+        {/* Mobile: theme toggle + menu */}
+        <div className="flex md:hidden items-center gap-2">
+          <motion.button
+            onClick={toggleTheme}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            className="p-2 rounded-lg glass text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </motion.button>
+
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <motion.button 
+                className="text-foreground p-2 rounded-lg glass"
+                whileTap={{ scale: 0.95 }}
+                aria-label="Open menu"
+              >
+                <Menu className="w-6 h-6" />
+              </motion.button>
+            </SheetTrigger>
           <SheetContent 
             side="right" 
             className="w-full sm:w-80 bg-background/95 backdrop-blur-xl border-l border-border/50 p-0"
@@ -223,7 +234,8 @@ const Navbar = () => {
               </div>
             </div>
           </SheetContent>
-        </Sheet>
+          </Sheet>
+        </div>
       </div>
     </motion.nav>
   );
