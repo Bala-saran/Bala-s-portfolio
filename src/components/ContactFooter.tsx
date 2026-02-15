@@ -32,7 +32,7 @@ const ContactFooter = () => {
   ];
 
   return (
-    <section id="contact" className="py-32 relative" style={{ background: '#030303' }}>
+    <section id="contact" className="py-32 relative bg-secondary/30">
       {/* Subtle gradient */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-[150px]" />

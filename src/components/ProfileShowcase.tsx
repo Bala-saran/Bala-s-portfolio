@@ -38,7 +38,7 @@ const ProfileShowcase = ({
   };
 
   return (
-    <section className="py-24 relative overflow-hidden" style={{ background: '#050505' }}>
+    <section className="py-24 relative overflow-hidden bg-secondary/30">
       {/* Radial gradient glow */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="w-[600px] h-[600px] bg-gradient-radial from-primary/10 via-accent/5 to-transparent rounded-full blur-3xl" />
@@ -101,7 +101,7 @@ const ProfileShowcase = ({
                 className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden"
                 style={{
                   borderRadius: '35px',
-                  background: '#0a0a0a',
+                  background: 'hsl(var(--card))',
                 }}
               >
                 <motion.img
