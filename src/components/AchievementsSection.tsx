@@ -13,7 +13,7 @@ const achievements = [
   {
     title: 'Full Stack Development',
     description: 'Completed a 3-month intensive course covering React, Node.js, and MongoDB fundamentals.',
-    date: '2024',
+    date: '2025',
     icon: Award,
     color: 'from-primary to-accent',
   },
@@ -41,7 +41,7 @@ const achievements = [
   {
     title: 'AI/ML Internship',
     description: 'Recently completed internship at Apex Seekers EdTech, working on AI-powered solutions and ML projects.',
-    date: '2024',
+    date: '2025',
     icon: Target,
     color: 'from-blue-400 to-cyan-500',
   },
