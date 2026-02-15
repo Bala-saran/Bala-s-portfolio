@@ -1,4 +1,4 @@
-import { useEffect, useRef, memo, useCallback } from 'react';
+import { useEffect, useRef, memo, useCallback, useState } from 'react';
 
 interface Particle {
   x: number;
@@ -22,6 +22,9 @@ const ParticleBackground = memo(() => {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    const getIsLight = () => document.documentElement.classList.contains('light');
     if (!ctx) return;
 
     const resizeCanvas = () => {
@@ -67,7 +70,8 @@ const ParticleBackground = memo(() => {
       const mouse = mouseRef.current;
 
       // Batch draw calls for better performance
-      ctx.fillStyle = 'rgba(0, 200, 255, 0.35)';
+      const isLight = getIsLight();
+      ctx.fillStyle = isLight ? 'rgba(0, 150, 200, 0.4)' : 'rgba(0, 200, 255, 0.35)';
       ctx.beginPath();
       
       particles.forEach((particle) => {
@@ -83,8 +87,8 @@ const ParticleBackground = memo(() => {
       ctx.fill();
 
       // Draw connections with reduced check distance
-      ctx.strokeStyle = 'rgba(0, 200, 255, 0.12)';
-      ctx.lineWidth = 0.5;
+      ctx.strokeStyle = isLight ? 'rgba(0, 150, 200, 0.15)' : 'rgba(0, 200, 255, 0.12)';
+      ctx.lineWidth = isLight ? 0.8 : 0.5;
       ctx.beginPath();
       
       for (let i = 0; i < particles.length; i++) {

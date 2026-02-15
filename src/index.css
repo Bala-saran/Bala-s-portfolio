@@ -59,7 +59,7 @@
   }
 
   .light {
-    --background: 0 0% 98%;
+    --background: 0 0% 97%;
     --foreground: 240 10% 10%;
 
     --card: 0 0% 100%;
@@ -87,12 +87,18 @@
     --input: 240 5% 85%;
     --ring: 190 100% 40%;
 
-    --glass-bg: 240 10% 10% / 0.05;
-    --glass-border: 240 10% 10% / 0.1;
-    --glass-highlight: 240 10% 10% / 0.08;
+    /* Custom Gradient Colors - darker for light bg */
+    --gradient-cyan: 190 100% 38%;
+    --gradient-purple: 270 80% 50%;
+    --gradient-magenta: 320 90% 50%;
+    --gradient-blue: 210 100% 50%;
 
-    --glow-cyan: 190 100% 40%;
-    --glow-purple: 270 80% 55%;
+    --glass-bg: 240 10% 30% / 0.06;
+    --glass-border: 240 10% 30% / 0.12;
+    --glass-highlight: 240 10% 30% / 0.15;
+
+    --glow-cyan: 190 100% 35%;
+    --glow-purple: 270 80% 50%;
   }
 
   .dark {
@@ -166,8 +172,8 @@
     @apply backdrop-blur-xl rounded-2xl;
     background: linear-gradient(
       135deg,
-      hsl(0 0% 100% / 0.08) 0%,
-      hsl(0 0% 100% / 0.02) 100%
+      hsl(var(--glass-bg)) 0%,
+      hsl(var(--glass-border)) 100%
     );
     border: 1px solid hsl(var(--glass-border));
   }
@@ -175,8 +181,8 @@
   .glass-card:hover {
     background: linear-gradient(
       135deg,
-      hsl(0 0% 100% / 0.12) 0%,
-      hsl(0 0% 100% / 0.04) 100%
+      hsl(var(--glass-highlight)) 0%,
+      hsl(var(--glass-border)) 100%
     );
     border-color: hsl(var(--glass-highlight));
   }
