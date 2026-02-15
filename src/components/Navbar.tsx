@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect, useCallback } from 'react';
-import { Menu } from 'lucide-react';
+import { Menu, Sun, Moon } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -13,6 +13,20 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window !== 'undefined') {
+      return (localStorage.getItem('theme') as 'dark' | 'light') || 'dark';
+    }
+    return 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
 
   const navItems = [
     { name: 'About', href: '#about', id: 'about' },
@@ -103,17 +117,29 @@ const Navbar = () => {
           ))}
         </div>
 
-        <motion.a
-          href="#contact"
-          onClick={(e) => scrollToSection(e, '#contact')}
-          className="hidden md:block px-5 py-2.5 text-sm font-medium rounded-full neon-border"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <span className="neon-border-inner block px-4 py-1 bg-background">
-            Let's Talk
-          </span>
-        </motion.a>
+        <div className="hidden md:flex items-center gap-4">
+          <motion.button
+            onClick={toggleTheme}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            className="p-2.5 rounded-full glass text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </motion.button>
+
+          <motion.a
+            href="#contact"
+            onClick={(e) => scrollToSection(e, '#contact')}
+            className="px-5 py-2.5 text-sm font-medium rounded-full neon-border"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <span className="neon-border-inner block px-4 py-1 bg-background">
+              Let's Talk
+            </span>
+          </motion.a>
+        </div>
 
         {/* Mobile menu */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
