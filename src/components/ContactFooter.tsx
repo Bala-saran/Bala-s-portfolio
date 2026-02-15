@@ -15,7 +15,13 @@ const ContactFooter = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
+    if (!formData.name || !formData.email || !formData.message) {
+      alert('Please fill in all fields');
+      return;
+    }
+    const whatsappMessage = `Name: ${encodeURIComponent(formData.name)}%0AEmail: ${encodeURIComponent(formData.email)}%0AMessage: ${encodeURIComponent(formData.message)}`;
+    window.open(`https://wa.me/916381775282?text=${whatsappMessage}`, '_blank');
+    setFormData({ name: '', email: '', message: '' });
   };
 
   const socialLinks = [
