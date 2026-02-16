@@ -107,7 +107,7 @@ const ProfileShowcase = ({
                 <motion.img
                   src={imageSrc}
                   alt={name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                   variants={{
                     hover: { scale: 1.05 }
                   }}
