@@ -18,7 +18,7 @@ const projects: Project[] = [
     image: 'https://images.unsplash.com/photo-1677386435847-d4dca39d0e4b?w=800&auto=format&fit=crop',
     tags: ['React', 'AI/ML', 'PWA', 'Mobile'],
     liveUrl: 'https://brainstormcreations.mgrai.mywp.info/',
-    githubUrl: 'https://github.com/Bala-saran',
+    githubUrl: 'https://github.com/Bala-saran/daily-reset-chat',
   },
   {
     title: 'MediStock Finder',
@@ -26,7 +26,7 @@ const projects: Project[] = [
     image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&auto=format&fit=crop',
     tags: ['MERN Stack', 'Admin Dashboard', 'MongoDB'],
     liveUrl: 'https://medistockfinder.netlify.app/',
-    githubUrl: 'https://github.com/Bala-saran',
+    githubUrl: 'https://github.com/Bala-saran/medistock-finder',
   },
   {
     title: 'Nutritham Private Limited',
@@ -42,7 +42,7 @@ const projects: Project[] = [
     image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop',
     tags: ['React', 'Maps API', 'Real-time Location'],
     liveUrl: 'https://wheelresq.netlify.app/auth',
-    githubUrl: 'https://github.com/Bala-saran',
+    githubUrl: 'https://github.com/Bala-saran/WheelResQ-Main',
   },
   {
     title: 'Audio Denoiser',
@@ -50,7 +50,7 @@ const projects: Project[] = [
     image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&auto=format&fit=crop',
     tags: ['Python', 'AI/ML', 'Streamlit', 'Audio Processing'],
     liveUrl: '#',
-    githubUrl: 'https://github.com/Bala-saran',
+    githubUrl: 'https://github.com/Bala-saran/Denoise-Backend-Model',
   },
 ];
 
@@ -77,12 +77,16 @@ const ProjectCard = memo(({ project, index }: { project: Project; index: number 
         <div className="absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
           <a
             href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground transition-colors translate-y-4 group-hover:translate-y-0 transition-transform duration-200"
           >
             <ExternalLink className="w-5 h-5" />
           </a>
           <a
             href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground transition-colors translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-75"
           >
             <Github className="w-5 h-5" />
