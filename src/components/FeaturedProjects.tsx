@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { memo } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import { memo, useState } from 'react';
+import { ExternalLink, Github, X } from 'lucide-react';
 
 interface Project {
   title: string;
@@ -54,68 +54,121 @@ const projects: Project[] = [
   },
 ];
 
-const ProjectCard = memo(({ project, index }: { project: Project; index: number }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-50px' }}
-    transition={{ duration: 0.4, delay: index * 0.08 }}
-    className="group relative"
-  >
-    <div className="relative rounded-3xl overflow-hidden bg-card border border-border/50 hover:border-primary/30 transition-colors">
-      {/* Image Container */}
-      <div className="relative h-56 overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
-        
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground transition-colors translate-y-4 group-hover:translate-y-0 transition-transform duration-200"
-          >
-            <ExternalLink className="w-5 h-5" />
-          </a>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground transition-colors translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-75"
-          >
-            <Github className="w-5 h-5" />
-          </a>
+const ProjectCard = memo(({ project, index }: { project: Project; index: number }) => {
+  const [showPopup, setShowPopup] = useState(false);
+
+  const handleLiveClick = (e: React.MouseEvent) => {
+    if (project.liveUrl === '#') {
+      e.preventDefault();
+      setShowPopup(true);
+    }
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="group relative"
+    >
+      <div className="relative rounded-3xl overflow-hidden bg-card border border-border/50 hover:border-primary/30 transition-colors">
+        {/* Image Container */}
+        <div className="relative h-56 overflow-hidden">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+          
+          {/* Hover Overlay */}
+          <div className="absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleLiveClick}
+              className="p-3 rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground transition-colors translate-y-4 group-hover:translate-y-0 transition-transform duration-200"
+            >
+              <ExternalLink className="w-5 h-5" />
+            </a>
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground transition-colors translate-y-4 group-hover:translate-y-0 transition-transform duration-200 delay-75"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="p-6">
+          <h3 className="font-display text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+            {project.title}
+          </h3>
+          <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+            {project.description}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 text-xs font-medium rounded-full bg-secondary text-secondary-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-6">
-        <h3 className="font-display text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-          {project.title}
-        </h3>
-        <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-3 py-1 text-xs font-medium rounded-full bg-secondary text-secondary-foreground"
+      {/* Popup Modal */}
+      {showPopup && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm"
+          onClick={() => setShowPopup(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="relative max-w-md w-full mx-4 p-6 rounded-2xl bg-card border border-border shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowPopup(false)}
+              className="absolute top-3 right-3 p-1 rounded-full hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"
             >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  </motion.div>
-));
+              <X className="w-5 h-5" />
+            </button>
+            <h3 className="font-display text-xl font-bold mb-3 text-foreground">Not Deployed Yet</h3>
+            <p className="text-muted-foreground mb-5">
+              This project is not currently deployed due to Render upgrade requirements. You can visit the source code on GitHub instead.
+            </p>
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-primary-foreground glow-button overflow-hidden relative"
+            >
+              <div className="absolute inset-0 bg-neon-gradient" />
+              <span className="relative z-10 flex items-center gap-2">
+                <Github className="w-4 h-4" />
+                View on GitHub
+              </span>
+            </a>
+          </motion.div>
+        </motion.div>
+      )}
+    </motion.div>
+  );
+});
 
 ProjectCard.displayName = 'ProjectCard';
 
