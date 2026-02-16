@@ -27,7 +27,7 @@ const ContactFooter = () => {
   const socialLinks = [
     { name: 'GitHub', icon: Github, url: 'https://github.com/Bala-saran' },
     { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/%CA%99%E1%B4%80%CA%9F%E1%B4%80%EA%9C%B1%E1%B4%80%CA%80%E1%B4%80%C9%B4-%E1%B4%A0-380523309' },
-    { name: 'Twitter', icon: Twitter, url: 'https://x.com/BalaSaran07' },
+    { name: 'Twitter', icon: Twitter, url: 'https://x.com/BalaSaran07?t=vCNoUIDbJKxHJKfllGMyhQ&s=09' },
     { name: 'Email', icon: Mail, url: 'mailto:balasaranmernstack@gmail.com' },
   ];
 
