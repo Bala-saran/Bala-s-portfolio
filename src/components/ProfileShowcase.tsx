@@ -38,10 +38,19 @@ const ProfileShowcase = ({
   };
 
   return (
-    <section className="py-24 relative overflow-hidden bg-secondary/30">
-      {/* Radial gradient glow */}
+    <section className="py-24 relative overflow-hidden">
+      {/* Background that matches the profile image */}
+      <div className="absolute inset-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center blur-3xl scale-110 opacity-30"
+          style={{ backgroundImage: `url(${imageSrc})` }}
+        />
+        <div className="absolute inset-0 bg-background/70" />
+      </div>
+
+      {/* Subtle radial glow */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[600px] bg-gradient-radial from-primary/10 via-accent/5 to-transparent rounded-full blur-3xl" />
+        <div className="w-[500px] h-[500px] bg-gradient-radial from-primary/5 to-transparent rounded-full blur-3xl" />
       </div>
 
       <div className="container mx-auto px-6">
@@ -57,7 +66,7 @@ const ProfileShowcase = ({
           }}
           className="flex flex-col items-center"
         >
-          {/* Profile Image Container */}
+          {/* Profile Image Container - No border */}
           <motion.div
             ref={containerRef}
             onMouseMove={handleMouseMove}
@@ -71,54 +80,32 @@ const ProfileShowcase = ({
             whileHover="hover"
             className="relative cursor-pointer"
           >
-            {/* Backlight glow */}
+            {/* Soft ambient shadow */}
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="absolute -inset-8 rounded-[60px] blur-2xl"
-              style={{
-                background: 'linear-gradient(135deg, hsl(190, 100%, 50%, 0.4), hsl(270, 100%, 65%, 0.4))',
-              }}
+              className="absolute -inset-6 rounded-[50px] blur-3xl bg-foreground/5"
             />
             
-            {/* Neon border container - Squircle */}
-            <motion.div
-              variants={{
-                hover: { 
-                  boxShadow: '0 0 60px hsl(190, 100%, 50%, 0.6), 0 0 100px hsl(270, 100%, 65%, 0.4)',
-                }
-              }}
-              className="relative p-1 rounded-[40px]"
-              style={{
-                background: 'linear-gradient(135deg, hsl(190, 100%, 50%), hsl(270, 100%, 65%))',
-                boxShadow: '0 0 30px hsl(190, 100%, 50%, 0.3), 0 0 60px hsl(270, 100%, 65%, 0.2)',
-              }}
+            {/* Image container - clean, no border */}
+            <div 
+              className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden rounded-[35px] shadow-2xl"
             >
-              {/* Inner container - Squircle shape */}
-              <div 
-                className="relative w-72 h-72 md:w-96 md:h-96 overflow-hidden"
-                style={{
-                  borderRadius: '35px',
-                  background: 'hsl(var(--card))',
+              <motion.img
+                src={imageSrc}
+                alt={name}
+                className="w-full h-full object-cover object-top"
+                variants={{
+                  hover: { scale: 1.05 }
                 }}
-              >
-                <motion.img
-                  src={imageSrc}
-                  alt={name}
-                  className="w-full h-full object-cover object-top"
-                  variants={{
-                    hover: { scale: 1.05 }
-                  }}
-                  transition={{ duration: 0.4 }}
-                />
-                
-                {/* Overlay gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" />
-              </div>
+                transition={{ duration: 0.4 }}
+              />
+              
+              {/* Subtle bottom fade */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent" />
 
-              {/* Status Indicator */}
               {/* Status Indicator */}
               <motion.div
                 animate={{ 
@@ -135,7 +122,7 @@ const ProfileShowcase = ({
                 <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary)/0.8)]" />
                 <span className="text-xs font-medium text-foreground/80">Available</span>
               </motion.div>
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Name and Title */}
