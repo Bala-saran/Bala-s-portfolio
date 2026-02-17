@@ -39,20 +39,6 @@ const ProfileShowcase = ({
 
   return (
     <section className="py-24 relative overflow-hidden">
-      {/* Background that matches the profile image */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 bg-cover bg-center blur-3xl scale-110 opacity-30"
-          style={{ backgroundImage: `url(${imageSrc})` }}
-        />
-        <div className="absolute inset-0 bg-background/70" />
-      </div>
-
-      {/* Subtle radial glow */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[500px] h-[500px] bg-gradient-radial from-primary/5 to-transparent rounded-full blur-3xl" />
-      </div>
-
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -66,28 +52,30 @@ const ProfileShowcase = ({
           }}
           className="flex flex-col items-center"
         >
-          {/* Profile Image Container - No border */}
-          <motion.div
-            ref={containerRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-              rotateX,
-              rotateY,
-              transformStyle: 'preserve-3d',
-              perspective: 1000,
-            }}
-            whileHover="hover"
-            className="relative cursor-pointer"
-          >
-            {/* Soft ambient shadow */}
+          {/* Profile Image Container with image-based background */}
+          <div className="relative">
+            {/* Blurred image background - only behind the profile */}
+            <div className="absolute -inset-16 overflow-hidden rounded-[60px]">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-3xl scale-125 opacity-40"
+                style={{ backgroundImage: `url(${imageSrc})` }}
+              />
+              <div className="absolute inset-0 bg-background/50" />
+            </div>
+
             <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              className="absolute -inset-6 rounded-[50px] blur-3xl bg-foreground/5"
-            />
+              ref={containerRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              style={{
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+                perspective: 1000,
+              }}
+              whileHover="hover"
+              className="relative cursor-pointer"
+            >
             
             {/* Image container - clean, no border */}
             <div 
@@ -124,6 +112,7 @@ const ProfileShowcase = ({
               </motion.div>
             </div>
           </motion.div>
+          </div>
 
           {/* Name and Title */}
           <motion.div
