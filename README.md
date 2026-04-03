@@ -1,73 +1,116 @@
-# Welcome to your Lovable project
+# Bala-saran's Portfolio 🧠
 
-## Project info
+Personal developer portfolio showcasing projects, skills, and experience — built with React, TypeScript, and a modern UI component stack.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+> 51 commits and counting. Always building, always improving.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## About
 
-**Use Lovable**
+This is the source code for my personal portfolio website. It highlights who I am as a developer, the projects I've built, and the technologies I work with — from full-stack web apps to local AI infrastructure.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech Stack
 
-**Use your preferred IDE**
+| Category | Technology |
+|---|---|
+| Framework | React 18 + TypeScript |
+| Build Tool | Vite |
+| Package Manager | Bun |
+| Styling | Tailwind CSS |
+| Components | shadcn/ui + Radix UI |
+| Testing | Vitest |
+| Linting | ESLint |
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Getting Started
 
-Follow these steps:
+### Prerequisites
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- [Node.js](https://nodejs.org/) v18+ or [Bun](https://bun.sh/)
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Installation
 
-# Step 3: Install the necessary dependencies.
-npm i
+```bash
+# Clone the repo
+git clone https://github.com/Bala-saran/Bala-s-portfolio.git
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+cd Bala-s-portfolio
+
+# Install with Bun (recommended)
+bun install
+
+# Or with npm
+npm install
+```
+
+### Run Locally
+
+```bash
+# With Bun
+bun run dev
+
+# With npm
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open `http://localhost:5173` in your browser.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+## Scripts
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Command | Description |
+|---|---|
+| `bun run dev` | Start development server |
+| `bun run build` | Production build |
+| `bun run preview` | Preview production build |
+| `bun run lint` | Run ESLint |
+| `bun run test` | Run Vitest tests |
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+## Project Structure
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+Bala-s-portfolio/
+├── public/              # Static assets
+├── src/
+│   ├── components/      # UI components
+│   ├── pages/           # Route pages
+│   ├── hooks/           # Custom hooks
+│   └── lib/             # Utilities
+├── components.json      # shadcn/ui config
+├── tailwind.config.ts
+├── vite.config.ts
+└── vitest.config.ts
+```
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Featured Projects
 
-## Can I connect a custom domain to my Lovable project?
+| Project | Description | Stack |
+|---|---|---|
+| [VJ-AI](https://github.com/Bala-saran/VJ-ai) | Self-hosted AI assistant with 5 modes and local LLM | React, FastAPI, Ollama, ngrok |
+| [Nexaware Technologies](https://github.com/Bala-saran/Nexaware-Technologies) | Company website with 3D visuals & animations | React, Three.js, GSAP, Supabase |
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Deployment
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Build and deploy the `dist/` folder to any static hosting platform (Netlify, Vercel, GitHub Pages).
+
+```bash
+bun run build
+# Deploy the dist/ folder
+```
+
+---
+
+## Connect
+
+- GitHub: [@Bala-saran](https://github.com/Bala-saran)
