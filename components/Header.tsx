@@ -77,7 +77,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             className="text-lg font-bold text-foreground"
           >
-            B.V
+            Vj_Bala!!
           </motion.div>
 
           {/* Desktop Navigation */}

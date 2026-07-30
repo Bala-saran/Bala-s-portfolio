@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Mail, ArrowRight, Download } from 'lucide-react'
+import { Mail, ArrowRight, Download, ExternalLink } from 'lucide-react'
 import Header from '@/components/Header'
 import { portfolioData } from '@/lib/portfolio-data'
 
@@ -43,6 +43,12 @@ const GitHubIcon = () => (
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6" aria-hidden="true">
     <path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12ZM5.5 9.5h2.88V18H5.5zM10.5 9.5h2.76v1.16h.04c.38-.72 1.31-1.48 2.7-1.48 2.89 0 3.42 1.9 3.42 4.37V18h-2.88v-7.44c0-1.77-.03-4.05-2.47-4.05-2.47 0-2.85 1.93-2.85 3.92V18H10.5z" />
+  </svg>
+)
+
+const LeetCodeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6" aria-hidden="true">
+    <path d="M13.7 2.2c-.6-.6-1.5-.6-2.1 0L2.2 11.6c-.6.6-.6 1.5 0 2.1l9.4 9.4c.6.6 1.5.6 2.1 0l9.4-9.4c.6-.6.6-1.5 0-2.1l-9.4-9.4ZM8.2 12.3l3.1-3.1 3.1 3.1-3.1 3.1-3.1-3.1Zm6.8 0l-3.1 3.1 3.1 3.1 3.1-3.1-3.1-3.1Z" />
   </svg>
 )
 
@@ -170,6 +176,9 @@ export default function Home() {
                 </a>
                 <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
                   <LinkedInIcon />
+                </a>
+                <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label="LeetCode">
+                  <LeetCodeIcon />
                 </a>
                 <a href={`mailto:${portfolioData.email}`} className="text-gray-400 hover:text-white transition-colors" aria-label="Email">
                   <Mail size={24} />
