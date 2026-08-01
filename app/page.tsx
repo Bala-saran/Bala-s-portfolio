@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Mail, ArrowRight, Download, ExternalLink } from 'lucide-react'
+import { Mail, ArrowRight, Download, ExternalLink, Phone } from 'lucide-react'
 import Header from '@/components/Header'
 import { portfolioData } from '@/lib/portfolio-data'
 
@@ -41,14 +41,14 @@ const GitHubIcon = () => (
 )
 
 const LinkedInIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6" aria-hidden="true">
-    <path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12ZM5.5 9.5h2.88V18H5.5zM10.5 9.5h2.76v1.16h.04c.38-.72 1.31-1.48 2.7-1.48 2.89 0 3.42 1.9 3.42 4.37V18h-2.88v-7.44c0-1.77-.03-4.05-2.47-4.05-2.47 0-2.85 1.93-2.85 3.92V18H10.5z" />
+  <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true" fill="currentColor">
+    <path d="M6.94 8.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2ZM5.4 9.4h2.8V18H5.4V9.4Zm3.9 0h2.7v1.1h.04c.4-.7 1.3-1.5 2.7-1.5 2.9 0 3.4 1.9 3.4 4.4V18h-2.8v-7.4c0-1.8-.03-4.1-2.5-4.1-2.5 0-2.9 1.9-2.9 3.9V18H9.3V9.4Z" />
   </svg>
 )
 
 const LeetCodeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6" aria-hidden="true">
-    <path d="M13.7 2.2c-.6-.6-1.5-.6-2.1 0L2.2 11.6c-.6.6-.6 1.5 0 2.1l9.4 9.4c.6.6 1.5.6 2.1 0l9.4-9.4c.6-.6.6-1.5 0-2.1l-9.4-9.4ZM8.2 12.3l3.1-3.1 3.1 3.1-3.1 3.1-3.1-3.1Zm6.8 0l-3.1 3.1 3.1 3.1 3.1-3.1-3.1-3.1Z" />
+  <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true" fill="currentColor">
+    <path d="M13.8 2.1a1.5 1.5 0 0 0-2.1 0L2.1 11.7a1.5 1.5 0 0 0 0 2.1l9.6 9.6a1.5 1.5 0 0 0 2.1 0l9.6-9.6a1.5 1.5 0 0 0 0-2.1L13.8 2.1ZM9.3 12l2.7-2.7 2.7 2.7-2.7 2.7L9.3 12Zm5.3 0 2.7-2.7 2.7 2.7-2.7 2.7-2.7-2.7Z" />
   </svg>
 )
 
@@ -67,7 +67,7 @@ export default function Home() {
       <Header />
       
       {/* Hero Section */}
-      <section className="relative min-h-screen bg-gradient-to-b from-black via-black/80 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background overflow-hidden pt-20 md:pt-0">
+      <section className="relative min-h-[100svh] sm:min-h-screen bg-gradient-to-b from-black via-black/80 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background overflow-hidden pt-20 sm:pt-0">
         {/* Portrait Background */}
         <motion.div
           className="absolute inset-0 w-full h-full pointer-events-none"
@@ -86,7 +86,7 @@ export default function Home() {
               quality={95}
             />
             {/* Gradient fade overlay from left to right */}
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black opacity-40" />
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black opacity-25" />
           </div>
 
           {/* Mobile: Portrait as low-opacity background */}
@@ -95,16 +95,16 @@ export default function Home() {
               src="/portrait.jpeg"
               alt="Balasaran V"
               fill
-              className="object-cover object-center opacity-15"
+              className="object-cover object-center opacity-35 brightness-110 contrast-105"
               priority
               quality={90}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black via-black/95 to-black opacity-40" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/90 to-black/80 opacity-35" />
           </div>
         </motion.div>
 
         {/* Content Container */}
-        <div className="relative z-10 flex flex-col justify-center min-h-screen pt-32 md:pt-0">
+        <div className="relative z-10 flex flex-col justify-start min-h-[100svh] pt-24 sm:pt-0 sm:justify-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -166,22 +166,22 @@ export default function Home() {
 
               {/* Social Links */}
               <motion.div
-                className="flex gap-6"
+                className="flex flex-wrap gap-3"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.7, duration: 0.6 }}
               >
-                <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
-                  <GitHubIcon />
+                <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="GitHub">
+                  GitHub
                 </a>
-                <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
-                  <LinkedInIcon />
+                <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="LinkedIn">
+                  LinkedIn
                 </a>
-                <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label="LeetCode">
-                  <LeetCodeIcon />
+                <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="LeetCode">
+                  LeetCode
                 </a>
-                <a href={`mailto:${portfolioData.email}`} className="text-gray-400 hover:text-white transition-colors" aria-label="Email">
-                  <Mail size={24} />
+                <a href={`mailto:${portfolioData.email}`} className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="Email">
+                  Email
                 </a>
               </motion.div>
             </div>
@@ -421,9 +421,15 @@ export default function Home() {
           >
             <a
               href={`mailto:${portfolioData.email}`}
-              className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
+              className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
             >
-              Send an Email
+              <Mail size={18} /> Send an Email
+            </a>
+            <a
+              href={`tel:${portfolioData.phone}`}
+              className="px-8 py-4 border border-border rounded-lg font-medium hover:bg-secondary transition-colors flex items-center justify-center gap-2"
+            >
+              <Phone size={18} /> {portfolioData.phone}
             </a>
             <a
               href={portfolioData.linkedin}
@@ -437,22 +443,20 @@ export default function Home() {
 
           <motion.div
             variants={itemVariants}
-            className="flex justify-center gap-8"
+            className="flex flex-wrap justify-center gap-4 text-sm"
           >
-            {portfolioData.socials.map((social, idx) => (
-              <a
-                key={idx}
-                href={social.url}
-                target={social.url.startsWith('mailto') ? undefined : '_blank'}
-                rel={social.url.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                aria-label={social.name}
-              >
-                {social.name === 'GitHub' && <GitHubIcon />}
-                {social.name === 'LinkedIn' && <LinkedInIcon />}
-                {social.name === 'Email' && <Mail size={32} />}
-              </a>
-            ))}
+            <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              GitHub
+            </a>
+            <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              LinkedIn
+            </a>
+            <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              LeetCode
+            </a>
+            <a href={`mailto:${portfolioData.email}`} className="text-muted-foreground hover:text-foreground transition-colors">
+              Email
+            </a>
           </motion.div>
         </motion.div>
       </section>

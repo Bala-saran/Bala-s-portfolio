@@ -5,7 +5,6 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Balasaran V - AI & ML Developer',
   description: 'Premium portfolio of Balasaran V, an AI & ML developer exploring Java, Python, and intelligent solutions. Discover projects, skills, and achievements.',
-  generator: 'v0.app',
   keywords: ['AI', 'ML', 'Java', 'Python', 'React', 'Developer', 'Portfolio'],
   authors: [{ name: 'Balasaran V' }],
   creator: 'Balasaran V',

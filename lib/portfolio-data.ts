@@ -1,7 +1,8 @@
 export const portfolioData = {
   name: 'Balasaran V',
-  titles: ['AI & ML Developer', 'Java Enthusiast', 'Problem Solver'],
+  titles: ['AI & ML Developer', 'Java Enthusiast', 'Problem Solver', 'DSA', 'Communication'],
   email: 'balasaranmernstack@gmail.com',
+  phone: '+91 6381775282',
   location: 'Salem, Tamil Nadu, India',
   description: 'I build intelligent applications and practical solutions with a focus on AI/ML, Java, and modern software development.',
   experience: '2+ years',
