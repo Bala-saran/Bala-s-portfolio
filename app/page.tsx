@@ -104,7 +104,7 @@ export default function Home() {
         </motion.div>
 
         {/* Content Container */}
-        <div className="relative z-10 flex flex-col justify-start min-h-[100svh] pt-24 sm:pt-0 sm:justify-center">
+        <div className="relative z-10 flex flex-col justify-start min-h-[100svh] pt-28 pb-10 sm:pt-0 sm:pb-0 sm:justify-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -122,20 +122,20 @@ export default function Home() {
               </motion.h1>
 
               <motion.div
-                className="flex flex-wrap gap-2 mb-8"
+                className="flex flex-wrap gap-1.5 sm:gap-2 mb-6 sm:mb-8"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4, duration: 0.6 }}
               >
                 {portfolioData.titles.map((title, i) => (
-                  <span key={i} className="px-4 py-2 rounded-full bg-white/10 text-white text-sm font-medium backdrop-blur-sm border border-white/20">
+                  <span key={i} className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/10 text-white text-[11px] sm:text-sm font-medium backdrop-blur-sm border border-white/20">
                     {title}
                   </span>
                 ))}
               </motion.div>
 
               <motion.p
-                className="text-lg text-gray-300 mb-8 max-w-xl leading-relaxed"
+                className="text-base sm:text-lg text-gray-300 mb-6 sm:mb-8 max-w-[17rem] sm:max-w-xl leading-relaxed"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5, duration: 0.6 }}
