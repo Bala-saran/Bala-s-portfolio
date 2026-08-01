@@ -89,17 +89,18 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black opacity-25" />
           </div>
 
-          {/* Mobile: Portrait as low-opacity background */}
+          {/* Mobile: Portrait as a visible background */}
           <div className="md:hidden absolute inset-0">
             <Image
               src="/portrait.jpeg"
               alt="Balasaran V"
               fill
-              className="object-cover object-center opacity-35 brightness-110 contrast-105"
+              sizes="100vw"
+              className="object-cover object-center opacity-70 brightness-105 contrast-105"
               priority
               quality={90}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/90 to-black/80 opacity-35" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/75 to-black/90" />
           </div>
         </motion.div>
 
@@ -190,7 +191,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="section-padding border-t border-border">
+      <section id="about" className="section-padding scroll-mt-24 sm:scroll-mt-28 border-t border-border">
         <motion.div
           className="container-portfolio"
           initial="hidden"
@@ -231,7 +232,7 @@ export default function Home() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="section-padding border-t border-border">
+      <section id="skills" className="section-padding scroll-mt-24 sm:scroll-mt-28 border-t border-border">
         <motion.div
           className="container-portfolio"
           initial="hidden"
@@ -301,7 +302,7 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="section-padding border-t border-border">
+      <section id="projects" className="section-padding scroll-mt-24 sm:scroll-mt-28 border-t border-border">
         <motion.div
           className="container-portfolio"
           initial="hidden"
@@ -374,7 +375,7 @@ export default function Home() {
       </section>
 
       {/* Achievements Section */}
-      <section id="achievements" className="section-padding border-t border-border">
+      <section id="achievements" className="section-padding scroll-mt-24 sm:scroll-mt-28 border-t border-border">
         <motion.div
           className="container-portfolio"
           initial="hidden"
@@ -402,7 +403,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="section-padding border-t border-border">
+      <section id="contact" className="section-padding scroll-mt-24 sm:scroll-mt-28 border-t border-border">
         <motion.div
           className="container-portfolio max-w-2xl mx-auto text-center"
           initial="hidden"
