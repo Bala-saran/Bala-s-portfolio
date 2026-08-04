@@ -67,7 +67,7 @@ export default function Home() {
       <Header />
       
       {/* Hero Section */}
-      <section className="relative min-h-[100svh] sm:min-h-screen bg-gradient-to-b from-black via-black/80 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background overflow-hidden pt-20 sm:pt-0">
+      <section className="relative min-h-[100svh] sm:min-h-screen bg-gradient-to-b from-black via-black/80 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background overflow-hidden pt-20 sm:pt-0 transition-[background-color,background-image,opacity,transform] duration-700 ease-out">
         {/* Portrait Background */}
         <motion.div
           className="absolute inset-0 w-full h-full pointer-events-none"
@@ -86,7 +86,7 @@ export default function Home() {
               quality={95}
             />
             {/* Gradient fade overlay from left to right */}
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black opacity-25" />
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black opacity-25 transition-opacity duration-700 ease-out" />
           </div>
 
           {/* Mobile: Portrait as a visible background */}
@@ -100,7 +100,7 @@ export default function Home() {
               priority
               quality={90}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/75 to-black/90" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/75 to-black/90 transition-opacity duration-700 ease-out" />
           </div>
         </motion.div>
 
@@ -152,39 +152,39 @@ export default function Home() {
               >
                 <a
                   href="#contact"
-                  className="px-8 py-3 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors flex items-center gap-2"
+                  className="px-8 py-3 bg-blue-500 text-white rounded-lg font-semibold tracking-[0.2em] uppercase text-[0.72rem] sm:text-[0.8rem] hover:bg-blue-600 transition-all duration-300 flex items-center gap-2 shadow-lg shadow-blue-500/20"
                 >
                   Get in Touch <ArrowRight size={18} />
                 </a>
                 <a
                   href="/Balasaran_Resume final.pdf"
                   download="Balasaran's Resume!"
-                  className="px-8 py-3 border border-white/30 text-white rounded-lg font-medium hover:bg-white/10 transition-colors flex items-center gap-2 backdrop-blur-sm"
+                  className="px-8 py-3 border border-white/30 text-white rounded-lg font-semibold tracking-[0.2em] uppercase text-[0.72rem] sm:text-[0.8rem] hover:bg-white/10 transition-all duration-300 flex items-center gap-2 backdrop-blur-sm"
                 >
                   <Download size={18} /> Resume
                 </a>
               </motion.div>
 
-              {/* Social Links */}
               <motion.div
-                className="flex flex-wrap gap-3"
+                className="flex flex-wrap gap-2 sm:gap-3"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.7, duration: 0.6 }}
               >
-                <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="GitHub">
+                <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-blue-500 px-3 py-2 text-[0.72rem] sm:text-sm font-semibold tracking-[0.2em] uppercase text-white transition-all duration-300 hover:bg-blue-600 shadow-md shadow-blue-500/20">
                   GitHub
                 </a>
-                <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="LinkedIn">
+                <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-blue-500 px-3 py-2 text-[0.72rem] sm:text-sm font-semibold tracking-[0.2em] uppercase text-white transition-all duration-300 hover:bg-blue-600 shadow-md shadow-blue-500/20">
                   LinkedIn
                 </a>
-                <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="LeetCode">
+                <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-blue-500 px-3 py-2 text-[0.72rem] sm:text-sm font-semibold tracking-[0.2em] uppercase text-white transition-all duration-300 hover:bg-blue-600 shadow-md shadow-blue-500/20">
                   LeetCode
                 </a>
-                <a href={`mailto:${portfolioData.email}`} className="text-sm font-medium text-gray-300 hover:text-white transition-colors" aria-label="Email">
+                <a href={`mailto:${portfolioData.email}`} className="rounded-lg bg-blue-500 px-3 py-2 text-[0.72rem] sm:text-sm font-semibold tracking-[0.2em] uppercase text-white transition-all duration-300 hover:bg-blue-600 shadow-md shadow-blue-500/20">
                   Email
                 </a>
               </motion.div>
+
             </div>
           </motion.div>
         </div>
@@ -446,16 +446,16 @@ export default function Home() {
             variants={itemVariants}
             className="flex flex-wrap justify-center gap-4 text-sm"
           >
-            <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors font-normal">
               GitHub
             </a>
-            <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors font-normal">
               LinkedIn
             </a>
-            <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href={portfolioData.leetcode} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors font-normal">
               LeetCode
             </a>
-            <a href={`mailto:${portfolioData.email}`} className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href={`mailto:${portfolioData.email}`} className="text-muted-foreground hover:text-foreground transition-colors font-normal">
               Email
             </a>
           </motion.div>

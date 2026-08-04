@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import ScrollToTop from './ScrollToTop'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -28,23 +29,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Balasaran V - AI & ML Developer',
     description: 'Premium portfolio of a skilled AI & ML Developer',
-  },
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
   },
 }
 
@@ -104,6 +88,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased font-sans bg-background text-foreground">
+        <ScrollToTop />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
