@@ -157,8 +157,8 @@ export default function Home() {
                   Get in Touch <ArrowRight size={18} />
                 </a>
                 <a
-                  href="/Balasaran_Resume final.pdf"
-                  download="Balasaran's Resume!"
+                  href="/Balasaran_Resume.pdf"
+                  download="Balasaran's Resume.pdf"
                   className="px-8 py-3 border border-white/30 text-white rounded-lg font-semibold tracking-[0.2em] uppercase text-[0.72rem] sm:text-[0.8rem] hover:bg-white/10 transition-all duration-300 flex items-center gap-2 backdrop-blur-sm"
                 >
                   <Download size={18} /> Resume
@@ -240,7 +240,7 @@ export default function Home() {
           viewport={{ once: true, margin: '-100px' }}
           variants={containerVariants}
         >
-          <h2 className="text-4xl font-bold mb-12">Skills & Expertise</h2>
+          <h2 className="text-4xl font-bold mb-12">Skills</h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
@@ -260,7 +260,6 @@ export default function Home() {
                   {category.skills.map((skill, i) => (
                     <div key={i} className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">{skill.name}</span>
-                      <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded">{skill.level}</span>
                     </div>
                   ))}
                 </div>

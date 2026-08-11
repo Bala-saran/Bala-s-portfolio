@@ -12,29 +12,29 @@ export const portfolioData = {
   
   skills: {
     languages: [
-      { name: 'JavaScript', level: 'Expert' },
-      { name: 'Java', level: 'Advanced' },
-      { name: 'Python', level: 'Advanced' },
-      { name: 'SQL', level: 'Intermediate' },
+      { name: 'JavaScript' },
+      { name: 'Java' },
+      { name: 'Python' },
+      { name: 'SQL' },
     ],
     frontend: [
-      { name: 'React', level: 'Expert' },
-      { name: 'HTML/CSS', level: 'Expert' },
+      { name: 'React' },
+      { name: 'HTML/CSS' },
     ],
     backend: [
-      { name: 'Node.js', level: 'Advanced' },
-      { name: 'Express.js', level: 'Advanced' },
-      { name: 'Java', level: 'Advanced' },
-      { name: 'Python', level: 'Advanced' },
+      { name: 'Node.js' },
+      { name: 'Express.js' },
+      { name: 'Java' },
+      { name: 'Python' },
     ],
     database: [
-      { name: 'MongoDB', level: 'Advanced' },
-      { name: 'Firebase', level: 'Advanced' },
-      { name: 'MySQL', level: 'Intermediate' },
+      { name: 'MongoDB' },
+      { name: 'Firebase' },
+      { name: 'MySQL' },
     ],
     tools: [
-      { name: 'Git & GitHub', level: 'Expert' },
-      { name: 'Vercel', level: 'Advanced' },
+      { name: 'Git & GitHub' },
+      { name: 'Vercel' },
     ],
   },
 
